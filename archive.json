@@ -1,6 +1,11 @@
 {
  "items": [
   {
+   "date": "2026-12-11",
+   "label": "Friday 11 December 2026",
+   "file": "briefing_2026-12-11.html"
+  },
+  {
    "date": "2026-12-10",
    "label": "Thursday 10 December 2026",
    "file": "briefing_2026-12-10.html"
@@ -144,11 +149,6 @@
    "date": "2026-11-03",
    "label": "Tuesday 3 November 2026",
    "file": "briefing_2026-11-03.html"
-  },
-  {
-   "date": "2026-11-02",
-   "label": "Monday 2 November 2026",
-   "file": "briefing_2026-11-02.html"
   }
  ]
 }
