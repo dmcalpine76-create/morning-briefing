@@ -68,6 +68,7 @@ DEFAULT_CFG = {
     "use_feed_pool":   True,
     "include_asx":     True,
     "summarise":       True,
+    "relevant_only":   True,   # hide items graded not relevant to State Gas
     # require: at least one of these must also appear, or the item is dropped.
     #   Several of these names are ordinary English or belong to something
     #   famous elsewhere - "State Gas" matches Ohio state gas regulators,
@@ -711,7 +712,12 @@ def collect(cfg: dict = None, pool_items: list = None, client=None,
         merged = [i for i in merged if not _muted(i, mute)]
         merged = _dedupe(merged)
         merged.sort(key=lambda i: (i.get("layer") != "asx", -i["when"].timestamp()))
-        merged = merged[: cfg.get("max_per_entity", 5)]
+        # With the relevance filter on, keep a deeper pool so that after the
+        # irrelevant items are dropped each card can still fill up.
+        _cap = cfg.get("max_per_entity", 5)
+        if cfg.get("summarise", True) and cfg.get("relevant_only", True):
+            _cap *= 2
+        merged = merged[:_cap]
         total += len(merged)
         out_entities.append({"name": e["name"], "kind": e["kind"],
                              "code": e["code"], "items": merged,
@@ -727,10 +733,25 @@ def collect(cfg: dict = None, pool_items: list = None, client=None,
 PROMPT = """You are briefing the Managing Director of State Gas (ASX:GAS), a
 Queensland gas explorer, on overnight coverage of competitors and policy.
 
+State Gas explores for coal seam gas in the Bowen Basin (Rolleston West,
+Reid's Dome) and will sell into the east coast gas market. It cares about east
+coast gas supply, prices and demand, Queensland and federal gas policy and
+regulation, gas reservation, pipelines and processing, Bowen and Surat Basin
+peers and their deals, LNG exports from Gladstone, and funding conditions for
+small ASX energy companies.
+
 For each numbered item write one line of plain English saying what actually
-happened and why it matters to an Australian gas producer. Under 22 words.
+happened and why it matters to State Gas. Under 22 words.
 Never speculate beyond the headline. If a headline is vague, say what it
 appears to concern rather than inventing detail.
+
+Also judge relevance:
+  "relevant": true  - it could plausibly affect State Gas's business, market,
+                      peers, regulation or funding
+  "relevant": false - no real bearing on State Gas (for example oil-only news,
+                      overseas markets with no east coast link, a company's
+                      unrelated divisions, general corporate admin of a peer,
+                      sport or lifestyle stories that merely mention a name)
 
 Also grade each item:
   "material"   - a competitor transaction, resource or reserve change, project
@@ -743,6 +764,7 @@ Return ONLY a JSON array, one object per item, in the same order:
   "n":     the item number
   "line":  the one-line summary
   "grade": material | notable | background
+  "relevant": true | false
 
 No markdown fences.
 
@@ -790,6 +812,8 @@ def summarise(result: dict, api_key: str = "", client=None) -> dict:
                 if isinstance(n, int) and 1 <= n <= len(batch):
                     batch[n - 1]["line"]  = str(row.get("line", ""))[:200]
                     batch[n - 1]["grade"] = (row.get("grade") or "notable").lower()
+                    if isinstance(row.get("relevant"), bool):
+                        batch[n - 1]["relevant"] = row["relevant"]
                     done += 1
         except Exception as e:
             print(f"   !  summaries skipped for items "
@@ -805,6 +829,31 @@ def get_market_monitor(pool_items: list = None, api_key: str = "", client=None,
     result = collect(cfg, pool_items, client, announcements)
     if cfg.get("summarise", True):
         result = summarise(result, api_key, client)
+    return keep_relevant(result, cfg)
+
+
+def keep_relevant(result: dict, cfg: dict = None) -> dict:
+    """Drop items the summariser judged not relevant to State Gas.
+
+    An item with no judgement (summary failed or skipped) is kept - the
+    filter only ever removes something it has actually assessed."""
+    cfg = cfg or load_cfg()
+    cap = cfg.get("max_per_entity", 5)
+    hidden, total = 0, 0
+    for e in result.get("entities", []):
+        items = e.get("items", [])
+        if cfg.get("relevant_only", True):
+            kept = [i for i in items if i.get("relevant", True) is not False]
+            hidden += len(items) - len(kept)
+        else:
+            kept = items
+        e["items"] = kept[:cap]
+        e["count"] = len(e["items"])
+        total += e["count"]
+    result["total"] = total
+    result["hidden_irrelevant"] = hidden
+    if hidden:
+        print(f"   .  {hidden} item(s) not relevant to State Gas hidden")
     return result
 
 
@@ -829,9 +878,9 @@ CSS = """
 .mw-sec{font-size:0.66rem;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;
   color:var(--ink-light,#6b6862);margin:1.8rem 0 1rem;padding-bottom:0.5rem;
   border-bottom:3px solid var(--ink,#1a1a17)}
-.mw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));
+.mw-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));
   gap:1.4rem;align-items:start}
-.mw-card{border:1px solid var(--rule,rgba(0,0,0,0.13));border-radius:3px;background:#fff;
+.mw-card{min-width:0;overflow-wrap:anywhere;border:1px solid var(--rule,rgba(0,0,0,0.13));border-radius:3px;background:#fff;
   padding:0.85rem 1rem;transition:box-shadow .12s}
 .mw-card:hover{box-shadow:0 1px 5px rgba(0,0,0,.08)}
 .mw-card-h{display:flex;align-items:center;gap:0.4rem;margin-bottom:0.5rem;
@@ -854,7 +903,10 @@ CSS = """
 .mw-quiet b{color:#3d3a34;font-weight:600}
 .mw-empty{padding:2rem;text-align:center;color:var(--ink-light,#6b6862);font-style:italic}
 .mw-err{margin-top:1rem;font-size:0.63rem;color:#8a6d1f}
-@media(max-width:640px){.mw-grid{grid-template-columns:1fr}}
+/* Phones: one column that always fits the screen. minmax(0,1fr) stops a long
+   unbroken headline or file name from stretching the card past the edge. */
+@media(max-width:640px){.mw-grid{grid-template-columns:minmax(0,1fr)}
+  .mw-wrap{padding:1rem 0.9rem 2.5rem}}
 </style>
 """
 
@@ -933,6 +985,10 @@ def build_tab(result: dict, now: datetime.datetime = None) -> str:
         names = ", ".join(_esc(e["name"]) for e in quiet)
         quiet_html = ('<div class="mw-quiet">Checked and quiet overnight: '
                       '<b>{}</b>.</div>').format(names)
+    if result.get("hidden_irrelevant"):
+        n_h = result["hidden_irrelevant"]
+        quiet_html += ('<div class="mw-quiet">{} item{} judged not relevant to '
+                       'State Gas left out.</div>').format(n_h, "" if n_h == 1 else "s")
 
     errs = result.get("errors") or []
     err_html = ('<div class="mw-err">Note: ' + "; ".join(_esc(e) for e in errs)

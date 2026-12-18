@@ -288,6 +288,7 @@
     "use_feed_pool": true,
     "include_asx": true,
     "summarise": true,
+    "relevant_only": true,
     "companies": [
       {
         "name": "State Gas",
