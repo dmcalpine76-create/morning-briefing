@@ -3136,6 +3136,7 @@ def main():
     # Fetch a fresh Graph token + default To Do list ID for mobile push
     _graph_token   = ""
     _todo_list_id  = ""
+    _signin_error  = ""   # set when the Microsoft sign-in has expired or been revoked
     if _OUTLOOK_AVAILABLE and os.environ.get("OUTLOOK_CLIENT_ID"):
         try:
             _graph_token = _outlook.get_access_token()
@@ -3159,8 +3160,11 @@ def main():
                               f"will not appear in its own Schedule or Backlog tabs.")
             except Exception as _le:
                 print(f"   ⚠️  Could not resolve To Do list ID: {_le}")
-        except Exception:
-            pass
+        except Exception as _se:
+            # Was a silent pass: when the sign-in died in Dec 2026 the briefing
+            # quietly lost its Outlook content and stopped emailing for a week.
+            _signin_error = str(_se) or type(_se).__name__
+            print(f"   ❌  Microsoft sign-in failed: {_signin_error[:200]}")
 
     # Gas price history (fetched back from the published site each run)
     gas_history = update_gas_history(load_gas_history(), gas_data or {},
@@ -3289,6 +3293,14 @@ def main():
                          personal_actions=personal_actions,
                          personal_status=personal_status,
                          market=market, globalmkt=globalmkt)
+    if _signin_error:
+        # Say so at the top of the page rather than leaving empty Outlook tabs.
+        _banner = ('<div style="background:#c0392b;color:#fff;text-align:center;'
+                   'padding:0.55rem 1rem;font-size:0.8rem;font-weight:700">'
+                   '⚠️ Microsoft sign-in has expired — emails, actions and diary are missing '
+                   'and the briefing email could not be sent. In the Control Room press '
+                   '"Microsoft sign-in (all processes)", then Re-run.</div>')
+        html = html.replace('<div id="stale-banner"', _banner + '<div id="stale-banner"', 1)
     (out_dir / "briefing.html").write_text(html, encoding="utf-8")
     print(f"\n  Briefing saved to: {out_dir.resolve()}")
 
@@ -3325,11 +3337,21 @@ def main():
         print(f"   ⚠️  Audio briefing failed: {e}")
 
     # ── Email briefing to yourself ──
+    _delivery_problems = []
     if _OUTLOOK_AVAILABLE and os.environ.get("OUTLOOK_CLIENT_ID") and os.environ.get("BRIEFING_EMAIL_TO"):
         print("\n✉️   Sending briefing email…")
-        _outlook.send_briefing_email(html, out_dir.name, generated, all_sections, email_analysis,
+        _sent = _outlook.send_briefing_email(html, out_dir.name, generated, all_sections, email_analysis,
                                      extra_attachments=[audio_path] if audio_path else None,
                                      diagnostics=_diag.steps())
+        if not _sent:
+            _delivery_problems.append("the briefing email was not sent")
+    if _signin_error:
+        _delivery_problems.append("Microsoft sign-in failed (" + _signin_error[:120] + ")")
+    if _delivery_problems and os.environ.get("CI"):
+        # The workflow reads this after publishing and fails the run, so GitHub
+        # (and the ntfy alert) flag it the same morning instead of a green tick.
+        Path(".briefing_alert").write_text("; ".join(_delivery_problems), encoding="utf-8")
+        print("   ❌  Delivery problem: " + "; ".join(_delivery_problems))
 
     # ── Serve immediately so the Push to To Do button works ──
     # The server stays open until you press Ctrl+C or click Close in the page.

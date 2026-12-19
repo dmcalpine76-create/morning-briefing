@@ -194,6 +194,18 @@ jobs:
             -d "Today's briefing is published." \
             "ntfy.sh/$NTFY_TOPIC"
 
+      # ── 9b. Fail loudly if the email or Microsoft sign-in failed ───────────
+      # Runs after publishing, so the page still goes up; the red run then
+      # triggers the alert below and GitHub's own failure email.
+      - name: Check briefing was delivered
+        if: success()
+        run: |
+          if [ -f .briefing_alert ]; then
+            echo "::error title=Briefing not delivered::$(cat .briefing_alert)"
+            exit 1
+          fi
+          echo "Briefing email sent."
+
       # ── 10. Alert on failure (D1) ────────────────────────────────────────────
       # Runs ONLY if any step above failed — a ping instead of silence at 5:17am.
       - name: Alert on failure
