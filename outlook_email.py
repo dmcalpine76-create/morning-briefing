@@ -539,11 +539,13 @@ def _build_email_body(analysis: dict, sections: dict, generated_at: datetime.dat
         if not stories:
             continue
         emoji = {"International News": "🌍", "Australian News": "🦘",
-                 "Australian Finance & Markets": "📈"}.get(cat_name, "📰")
+                 "Australian Finance & Markets": "📈", "Worth your time": "📖"}.get(cat_name, "📰")
         html += f'<div style="{S["sec_head"]}">{emoji} {cat_name}</div>'
         for s in stories[:10]:
             sig   = s.get("significance", "notable").lower()
             badge = f'<span style="{BADGE_STYLE.get(sig, S["badge_c"])}">{BADGE_LABEL.get(sig, "◦ Notable")}</span>'
+            if cat_name == "Worth your time":
+                badge = ""
             link  = s.get("link", "").strip()
             hl    = s.get("headline", "")
             src   = s.get("source", "")

@@ -64,10 +64,11 @@ CHECKS = [
     ("no items means no link, not a crash", no_items and no_items[0]["link"] == ""),
     ("the prompts ask for an index, not a URL",
      SRC.count('"index": the [n] number') + SRC.count('"index":        the [n] number') == 2
+     and SRC.count('"index": the item\'s [n] number') == 1
      and '"link": the URL if available' not in SRC
      and '"link":         URL from the item' not in SRC),
     ("both summarisers pass the items in",
-     SRC.count("_clean_stories(json.loads(raw), items[:30])") == 2),
+     SRC.count("_clean_stories(json.loads(raw), items[:PROMPT_ITEMS])") == 3),
 
     # staleness
     ("an RFC-822 date parses", b._item_age_days(age(5)) == 5),

@@ -57,7 +57,7 @@ DEFAULT_SETTINGS = {
             "emoji": "🦘",
             "color": "#1a4a2e",
             "feeds": [
-                "https://www.abc.net.au/news/feed/2942460/rss.xml",
+                "https://www.abc.net.au/news/feed/51120/rss.xml",
                 "https://www.smh.com.au/rss/feed.xml",
                 "https://feeds.skynews.com.au/feeds/news.xml",
                 "https://www.theguardian.com/australia-news/rss",

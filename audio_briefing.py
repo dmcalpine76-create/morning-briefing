@@ -200,7 +200,7 @@ def _collect_material(sections: dict, analysis: dict,
         for s in (stories or [])[:5]:
             sig = s.get("significance") or ""
             lines.append(f"[{cat}] ({sig}) {s.get('headline') or ''} — "
-                         f"{(s.get('summary') or '')[:220]}")
+                         f"{(s.get('summary') or '(headline only, add no detail)')[:220]}")
 
     # ── Personal topics: top 3 per topic ──
     if active_topics and topic_stories:
@@ -216,7 +216,7 @@ def _collect_material(sections: dict, analysis: dict,
                 sig = s.get("significance") or ""
                 lines.append(f"[Topic: {name}] ({sig}) "
                              f"{s.get('headline') or ''} — "
-                             f"{(s.get('summary') or '')[:220]}")
+                             f"{(s.get('summary') or '(headline only, add no detail)')[:220]}")
 
     # ── Work actions ──
     actions = (analysis or {}).get("actions", [])

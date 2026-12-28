@@ -23,6 +23,8 @@ import os
 import json
 import re
 import datetime
+import html as html_lib
+import urllib.parse
 import concurrent.futures
 from dotenv import load_dotenv
 load_dotenv()
@@ -167,7 +169,7 @@ CATEGORIES = {
         "emoji": "🦘",
         "color": "#1a4a2e",
         "feeds": [
-            "https://www.abc.net.au/news/feed/2942460/rss.xml",
+            "https://www.abc.net.au/news/feed/51120/rss.xml",
             "https://www.smh.com.au/rss/feed.xml",
             "https://feeds.skynews.com.au/feeds/news.xml",
             "https://www.theguardian.com/australia-news/rss",
@@ -218,6 +220,8 @@ ASX_WATCHLIST = [
 # Gas topic every single day. Items older than this are dropped and the feed is
 # named in the run log.
 MAX_ITEM_AGE_DAYS = 21
+NEWS_MAX_AGE_DAYS = 1    # whole days, so the News tab only considers the last 48 hours
+PROMPT_ITEMS      = 60   # stories the summariser is shown per section or topic
 
 
 def _item_age_days(published: str):
@@ -239,6 +243,53 @@ def _item_age_days(published: str):
     return (datetime.datetime.now(datetime.timezone.utc) - dt).days
 
 
+def _plain_text(value) -> str:
+    """Feed text with markup removed, safe to place in the page and the email."""
+    text = html_lib.unescape(re.sub(r"<[^>]+>", " ", str(value or "")))
+    return re.sub(r"\s+", " ", re.sub(r"[<>]", "", text)).strip()
+
+
+def _publisher_key(site: str) -> str:
+    """One key per publisher, so bbc.co.uk and bbc.com count as the same outlet."""
+    host = re.sub(r"^https?://", "", (site or "").lower()).split("/")[0]
+    parts = [x for x in host.split(".") if x not in
+             ("www", "feeds", "rss", "amp", "com", "co", "net", "org", "au", "uk", "gov", "edu")]
+    return parts[-1] if len(parts) == 1 else (parts[-2] if len(parts) > 1 and
+           len(parts[-1]) <= 3 else (parts[-1] if parts else host))
+
+
+def _interleave(lists: list) -> list:
+    """
+    Take items turn about from each list, dropping repeated headlines.
+
+    The summariser reads only the first PROMPT_ITEMS stories. Lists used to be
+    joined end to end, so BBC and NYT filled every slot and the Guardian and Al
+    Jazeera feeds were downloaded each morning and never read.
+    """
+    out, seen = [], set()
+    for i in range(max((len(x) for x in lists), default=0)):
+        for items in lists:
+            if i < len(items):
+                key = items[i]["title"].lower()[:60]
+                if key not in seen:
+                    seen.add(key)
+                    out.append(items[i])
+    return out
+
+
+def _spread(stories: list, top_n: int, cap: int = 2) -> list:
+    """Keep at most `cap` stories per publisher unless that leaves the section short."""
+    kept, spare, count = [], [], {}
+    for s in stories:
+        key = s.get("publisher") or s.get("source") or ""
+        if count.get(key, 0) < cap:
+            count[key] = count.get(key, 0) + 1
+            kept.append(s)
+        else:
+            spare.append(s)
+    return (kept + spare)[:top_n]
+
+
 def fetch_feed_items(feed_url: str, max_items: int = MAX_FEED_ITEMS) -> list[dict]:
     """Parse a single RSS feed and return a list of story dicts."""
     try:
@@ -251,11 +302,25 @@ def fetch_feed_items(feed_url: str, max_items: int = MAX_FEED_ITEMS) -> list[dic
         resp.raise_for_status()
         feed = feedparser.parse(resp.content)
         items = []
+        is_search = "news.google.com" in feed_url
         for entry in feed.entries[:max_items]:
-            title   = getattr(entry, "title",   "").strip()
-            summary = getattr(entry, "summary", "").strip()
+            title   = _plain_text(getattr(entry, "title",   ""))
+            summary = _plain_text(getattr(entry, "summary", ""))
             link    = getattr(entry, "link",    "").strip()
-            pub     = getattr(entry, "published", "")
+            pub     = getattr(entry, "published", "") or getattr(entry, "updated", "")
+            source  = feed.feed.get("title", feed_url)
+            site    = link
+            if is_search:
+                # A Google News item is a headline and a publisher. Its
+                # "summary" only repeats the headline, so there is nothing to
+                # summarise from and it is treated as headline-only.
+                pub_info = entry.get("source") or {}
+                source   = _plain_text(pub_info.get("title", "")) or "Google News"
+                site     = pub_info.get("href", "") or source
+                title    = re.sub(r"\s+-\s+" + re.escape(source) + r"\s*$", "", title)
+                summary  = ""
+            elif summary.startswith("The post ") and "appeared first on" in summary:
+                summary  = ""       # WordPress boilerplate, not a summary
             if title:
                 items.append({
                     "title":   title,
@@ -263,7 +328,9 @@ def fetch_feed_items(feed_url: str, max_items: int = MAX_FEED_ITEMS) -> list[dic
                     "link":    link,
                     "published": pub,
                     "age_days": _item_age_days(pub),
-                    "source":  feed.feed.get("title", feed_url),
+                    "source":  source,
+                    "publisher": _publisher_key(site or source),
+                    "headline_only": not summary,
                 })
 
         # Undated items are kept - plenty of feeds omit the date and they are
@@ -303,16 +370,14 @@ def _fetch_feeds_concurrent(urls: list[str], max_items: int = MAX_FEED_ITEMS) ->
 def fetch_category_items(feeds: list[str]) -> list[dict]:
     """Aggregate items from multiple feeds (fetched in parallel), deduplicating by title."""
     fetched = _fetch_feeds_concurrent(feeds)
-    all_items = []
-    seen_titles = set()
     for url in feeds:
         print(f"  → {url}  ({len(fetched.get(url, []))} items)")
-        for item in fetched.get(url, []):
-            key = item["title"].lower()[:60]
-            if key not in seen_titles:
-                seen_titles.add(key)
-                all_items.append(item)
-    return all_items
+    # A slow feed must not put last week's story in front of today's.
+    recent = [[i for i in fetched.get(url, [])
+               if i["age_days"] is None or i["age_days"] <= NEWS_MAX_AGE_DAYS]
+              for url in feeds]
+    items = _interleave(recent)
+    return items or _interleave([fetched.get(url, []) for url in feeds])
 
 
 # ─────────────────────────────────────────────
@@ -321,12 +386,12 @@ def fetch_category_items(feeds: list[str]) -> list[dict]:
 
 def build_prompt(category_name: str, items: list[dict], top_n: int) -> str:
     stories_text = "\n\n".join(
-        f"[{i+1}] {it['title']}\nSource: {it['source']}\n{it['summary']}"
-        for i, it in enumerate(items[:30])   # cap at 30 to stay within token budget
+        f"[{i+1}] {it['title']}\nSource: {it['source']}\n{it['summary'] or '(headline only)'}"
+        for i, it in enumerate(items[:PROMPT_ITEMS])
     )
     return f"""You are a sharp, well-informed briefing editor. 
 From the list of {len(items)} recent news items below, select the {top_n} most significant 
-stories for the category "{category_name}".
+stories for the category "{category_name}". {CATEGORY_FOCUS.get(category_name, "")}
 
 For each selected story return a JSON array with objects containing:
   - "headline": a crisp, informative headline (max 10 words)
@@ -335,11 +400,44 @@ For each selected story return a JSON array with objects containing:
   - "index": the [n] number of the item you are summarising, exactly as shown above
   - "significance": one of ["critical", "major", "notable"]
 
+Put the most important story first. Pick each event once, and prefer established
+publications and a spread of them. If an item is marked (headline only), return an
+empty string for its "summary".
+
 Return ONLY the JSON array — no markdown fences, no extra text.
 
 NEWS ITEMS:
 {stories_text}
 """
+
+
+SOURCE_NAMES = {
+    "bbc": "BBC", "bbci": "BBC", "nytimes": "New York Times", "aljazeera": "Al Jazeera",
+    "scmp": "South China Morning Post", "nikkei": "Nikkei Asia", "euronews": "Euronews",
+    "dw": "Deutsche Welle", "france24": "France 24", "japantimes": "Japan Times",
+    "sbs": "SBS News", "abc": "ABC News", "smh": "Sydney Morning Herald", "theage": "The Age",
+    "brisbanetimes": "Brisbane Times", "theconversation": "The Conversation",
+    "theguardian": "The Guardian", "crikey": "Crikey", "businessnews": "Business News",
+    "afr": "Financial Review", "reuters": "Reuters", "investing": "Investing.com",
+    "restofworld": "Rest of World", "insidestory": "Inside Story", "lowyinstitute": "Lowy Institute",
+    "aspistrategist": "The Strategist", "warontherocks": "War on the Rocks",
+    "project-syndicate": "Project Syndicate", "aeon": "Aeon", "gamespot": "GameSpot",
+    "kotaku": "Kotaku", "itnews": "iTnews",
+}
+DEBUG_INDEX = bool(os.environ.get("BRIEFING_DEBUG_INDEX"))
+
+
+def _same_story(headline, item: dict) -> bool:
+    """False when the model's number points at a different story from its headline."""
+    words = lambda t: {w[:5] for w in re.findall(r"[a-z0-9]{3,}", str(t or "").lower())}
+    mine  = words(headline)
+    return not mine or bool(mine & words(item.get("title", "") + " " + item.get("summary", "")))
+
+
+CATEGORY_FOCUS = {
+    "Australian News": "Favour politics, policy, the economy and Queensland. Include sport, "
+                       "accidents and crime only when they are the biggest story of the day.",
+}
 
 
 def _clean_stories(raw, items: list[dict] = None) -> list[dict]:
@@ -364,18 +462,34 @@ def _clean_stories(raw, items: list[dict] = None) -> list[dict]:
     for s in raw:
         if not isinstance(s, dict):
             continue
-        link = ""
+        link, item = "", {}
         idx = s.get("index")
-        try:
-            i = int(idx) - 1
-            if 0 <= i < len(items):
-                link = str(items[i].get("link") or "").strip()
-        except (TypeError, ValueError):
-            pass
+        # The model answers 7, "7" or "[7]". Only the first two used to resolve,
+        # which left stories with no link.
+        digits = re.search(r"\d+", str(idx if idx is not None else ""))
+        i = int(digits.group()) - 1 if digits else -1
+        if 0 <= i < len(items) and _same_story(s.get("headline"), items[i]):
+            item = items[i]
+            link = str(item.get("link") or "").strip()
+        elif DEBUG_INDEX:
+            print(f"   ?  index {idx!r} unresolved for: {s.get('headline')} -> "
+                  f"{items[i]['title'] if 0 <= i < len(items) else None}")
+        headline = str(s.get("headline") or "").strip()
+        summary  = str(s.get("summary") or "").strip()
+        source   = str(s.get("source") or "").strip()
+        if item.get("headline_only"):
+            # Nothing but a headline was available, so any sentence the model
+            # adds is a guess. Show the publisher's own headline and no summary.
+            headline, summary = item["title"], ""
+        if item:
+            source = SOURCE_NAMES.get(item.get("publisher"), item.get("source") or source)
+        elif items:
+            summary = ""    # cannot tell what it was written from
         cleaned.append({
-            "headline":     str(s.get("headline") or "").strip(),
-            "summary":      str(s.get("summary") or "").strip(),
-            "source":       str(s.get("source") or "").strip(),
+            "headline":     headline,
+            "summary":      summary,
+            "source":       source,
+            "publisher":    item.get("publisher", ""),
             "link":         link,
             "significance": str(s.get("significance") or "notable").strip().lower(),
         })
@@ -388,7 +502,7 @@ def summarise_category(client: anthropic.Anthropic, category_name: str,
     if not items:
         return []
     import time
-    prompt = build_prompt(category_name, items, top_n)
+    prompt = build_prompt(category_name, items, top_n + 3)   # spares for _spread
     for attempt in range(3):
         try:
             message = client.messages.create(
@@ -399,7 +513,7 @@ def summarise_category(client: anthropic.Anthropic, category_name: str,
             )
             raw = message.content[0].text.strip()
             raw = raw.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
-            return _clean_stories(json.loads(raw), items[:30])
+            return _spread(_clean_stories(json.loads(raw), items[:PROMPT_ITEMS]), top_n)
         except Exception as e:
             print(f"  ⚠️  Attempt {attempt+1}/3 failed for {category_name}: {e}")
             if attempt < 2:
@@ -1490,7 +1604,8 @@ def generate_html(sections: dict, generated_at: datetime.datetime,
                    calendar_data=None, schedule_result=None, graph_token=None, todo_list_id=None,
                    gsh_gas_data=None, gas_history=None, token_days_left=None,
                    fortnight=None, ranked_tasks=None, personal_actions=None,
-                   personal_status=None, market=None, globalmkt=None) -> str:
+                   personal_status=None, market=None, globalmkt=None,
+                   worth_read=None) -> str:
     date_str      = generated_at.strftime(f"%A, {DAYFMT} %B %Y")
     time_str      = generated_at.strftime("%H:%M AEST")
     token_badge   = ""
@@ -1943,6 +2058,11 @@ def generate_html(sections: dict, generated_at: datetime.datetime,
             gap: 1.4rem; align-items: start;
         }}
         .briefing-column {{ min-width: 0; }}
+        .worth-read {{ margin: 1.5rem max(1.5rem, calc((100% - var(--page-max)) / 2 + 1.5rem)) 0; padding: 0.9rem 1.1rem; background: var(--white); border: 1px solid var(--rule); border-top: 3px solid var(--accent); }}
+        .worth-label {{ font-size: 0.72rem; font-weight: 700; color: var(--accent); margin-bottom: 0.2rem; }}
+        .worth-read h2 {{ font-family: var(--font-body); font-size: 1.1rem; line-height: 1.3; }}
+        .worth-read h2 a {{ color: var(--ink); }}
+        .worth-read p {{ font-size: 0.88rem; margin-top: 0.25rem; }}
 
         .column-header {{
             display: flex; align-items: center; gap: 0.5rem;
@@ -2169,6 +2289,7 @@ def generate_html(sections: dict, generated_at: datetime.datetime,
 
 <!-- ── NEWS TAB ── -->
 <div id="view-news">
+{worthwhile_read_html(worth_read)}
 <div class="columns-wrapper">
     {columns}
 </div>
@@ -2457,7 +2578,7 @@ TOPIC_SEARCH_FEEDS = [
     "https://www.theguardian.com/science/rss",
     "https://www.theguardian.com/business/rss",
     "https://www.theguardian.com/environment/rss",
-    "https://www.abc.net.au/news/feed/2942460/rss.xml",
+    "https://www.abc.net.au/news/feed/51120/rss.xml",
     "https://www.smh.com.au/rss/feed.xml",
     "https://www.afr.com/rss/feed",
     # Sport
@@ -2567,22 +2688,110 @@ def fetch_topic_items(keywords: list[str], feed_cache: dict = None) -> list[dict
     """Filter the prefetched feed cache to items matching the topic keywords."""
     if feed_cache is None:
         feed_cache = prefetch_topic_feeds()
-    all_items  = []
-    seen       = set()
-    for url in TOPIC_SEARCH_FEEDS:
-        for item in feed_cache.get(url, []):
-            key = item["title"].lower()[:60]
-            if key not in seen and item_matches_topic(item, keywords):
-                seen.add(key)
-                all_items.append(item)
-    return all_items
+    matched = [[i for i in feed_cache.get(url, []) if item_matches_topic(i, keywords)]
+               for url in TOPIC_SEARCH_FEEDS]
+    # The feed list only knows the sites on it. The news search finds the rest.
+    # Kept out of feed_cache on purpose: Energy Market Watch reads that pool.
+    return _interleave([_interleave(matched), search_topic_items(keywords)])
+
+
+def search_topic_items(keywords: list[str], days: int = 2) -> list[dict]:
+    """Search Google News for a topic. Returns [] if the search is unavailable."""
+    terms = [k.strip().replace('"', "") for k in keywords if k.strip()]
+    urls  = []
+    for i in range(0, min(len(terms), 16), 8):
+        query = "({}) when:{}d".format(" OR ".join(f'"{t}"' for t in terms[i:i + 8]), days)
+        urls.append("https://news.google.com/rss/search?q="
+                    + urllib.parse.quote_plus(query) + "&hl=en-AU&gl=AU&ceid=AU:en")
+    found = _fetch_feeds_concurrent(urls, max_items=40)
+    # Google also matches on article text, so check the headline itself.
+    return _interleave([[i for i in found.get(u, []) if item_matches_topic(i, keywords)]
+                        for u in urls])
+
+
+# ─────────────────────────────────────────────
+# WORTH YOUR TIME — one longer read a day
+# ─────────────────────────────────────────────
+
+def _read_key(link: str) -> str:
+    import hashlib
+    return hashlib.sha256(link.encode("utf-8")).hexdigest()[:12]
+
+
+def pick_worthwhile_read(client: anthropic.Anthropic, today_iso: str) -> dict:
+    """
+    One essay or analysis piece from the "worth_reading" feeds, or {}.
+    Pieces already shown on another day are skipped, and a second run on the
+    same day keeps the morning's choice. The record is a hash per day in
+    archive.json, which is public, so it does not name the article.
+    """
+    try:
+        cfg = json.loads(SETTINGS_FILE.read_text(encoding="utf-8")).get("worth_reading", {})
+    except Exception:
+        cfg = {}
+    feeds = [f for f in cfg.get("feeds", []) if f.strip()]
+    if not feeds or not cfg.get("enabled", True):
+        return {}
+    fetched = _fetch_feeds_concurrent(feeds)
+    items = _interleave([[i for i in fetched.get(u, []) if not i["headline_only"] and i["link"]
+                          and (i["age_days"] is None or i["age_days"] <= cfg.get("max_age_days", 7))]
+                         for u in feeds])
+    past = {}
+    try:
+        r = requests.get(f"{BRIEFING_SITE_URL}/archive.json", timeout=10)
+        if r.ok:
+            past = {i.get("date"): i["read"] for i in r.json().get("items", []) if i.get("read")}
+    except Exception:
+        pass
+    same  = [i for i in items if _read_key(i["link"]) == past.get(today_iso)]
+    shown = {v for d, v in past.items() if d != today_iso}
+    items = same or [i for i in items if _read_key(i["link"]) not in shown]
+    if not items:
+        return {}
+    listing = "\n\n".join(f"[{n}] {i['title']}\nSource: {i['source']}\n{i['summary']}"
+                          for n, i in enumerate(items[:PROMPT_ITEMS], 1))
+    prompt = f"""Choose ONE piece for a busy Australian energy company chief executive to read
+with a morning coffee. Prefer analysis with a fresh argument on economics, geopolitics,
+energy, technology or business. Avoid breaking news, lifestyle advice and lists.
+
+Return ONLY a JSON array holding one object, no markdown fences, with:
+  - "headline": the title as given
+  - "summary": ONE sentence, max 25 words, on what the piece argues, using only the text below
+  - "source": publication name
+  - "index": the item's [n] number
+  - "significance": "notable"
+
+PIECES:
+{listing}
+"""
+    try:
+        message = client.messages.create(
+            model="claude-haiku-4-5-20251001", max_tokens=500, timeout=60,
+            messages=[{"role": "user", "content": prompt}])
+        raw = message.content[0].text.strip()
+        raw = raw.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
+        picks = [p for p in _clean_stories(json.loads(raw), items[:PROMPT_ITEMS]) if p["link"]]
+        return picks[0] if picks else {}
+    except Exception as e:
+        print(f"  ⚠️  Worth your time: {e}")
+        return {}
+
+
+def worthwhile_read_html(pick: dict) -> str:
+    if not pick:
+        return ""
+    return f"""<div class="worth-read">
+    <div class="worth-label">Worth your time · {pick['source']}</div>
+    <h2><a href="{pick['link']}" target="_blank" rel="noopener noreferrer">{pick['headline']}</a></h2>
+    <p>{pick['summary']}</p>
+</div>"""
 
 
 def build_topic_prompt(topic_name: str, keywords: list[str],
                         items: list[dict], top_n: int) -> str:
     stories_text = "\n\n".join(
-        f"[{i+1}] {it['title']}\nSource: {it['source']}\n{it['summary']}"
-        for i, it in enumerate(items[:30])
+        f"[{i+1}] {it['title']}\nSource: {it['source']}\n{it['summary'] or '(headline only)'}"
+        for i, it in enumerate(items[:PROMPT_ITEMS])
     )
     kw_str = ", ".join(keywords[:8])
     return f"""You are a specialist editor for the topic: "{topic_name}".
@@ -2598,6 +2807,10 @@ For each selected story return a JSON array with:
   - "index":        the [n] number of the item you are summarising, exactly as shown above
   - "significance": one of ["critical", "major", "notable"]
 
+Put the most important story first. Pick each event once, and prefer established
+publications and a spread of them. If an item is marked (headline only), return an
+empty string for its "summary".
+
 Return ONLY the JSON array — no markdown fences, no extra text.
 
 ARTICLES:
@@ -2612,7 +2825,7 @@ def summarise_topic(client: anthropic.Anthropic, topic: dict,
         return []
     import time
     prompt = build_topic_prompt(
-        topic["name"], topic.get("keywords", []), items, TOP_N_TOPIC_STORIES
+        topic["name"], topic.get("keywords", []), items, TOP_N_TOPIC_STORIES + 3   # spares for _spread
     )
     for attempt in range(3):
         try:
@@ -2624,7 +2837,7 @@ def summarise_topic(client: anthropic.Anthropic, topic: dict,
             )
             raw = message.content[0].text.strip()
             raw = raw.removeprefix("```json").removeprefix("```").removesuffix("```").strip()
-            return _clean_stories(json.loads(raw), items[:30])
+            return _spread(_clean_stories(json.loads(raw), items[:PROMPT_ITEMS]), TOP_N_TOPIC_STORIES)
         except Exception as e:
             print(f"  ⚠️  Attempt {attempt+1}/3 failed for topic '{topic['name']}': {e}")
             if attempt < 2:
@@ -2883,7 +3096,8 @@ def write_widget_status(out_dir: Path, emailed: bool, signin_ok, market) -> None
         print(f"   ⚠️  Widget status: could not write ({e})")
 
 
-def update_archive(out_dir: Path, generated: datetime.datetime, html: str) -> None:
+def update_archive(out_dir: Path, generated: datetime.datetime, html: str,
+                   read_link: str = "") -> None:
     """
     D13 — maintain a 30-day briefing archive.
     Writes a dated copy of the briefing plus archive.json / archive.html
@@ -2917,6 +3131,7 @@ def update_archive(out_dir: Path, generated: datetime.datetime, html: str) -> No
         "date":  today_iso,
         "label": generated.strftime(f"%A {DAYFMT} %B %Y"),
         "file":  dated_name,
+        **({"read": _read_key(read_link)} if read_link else {}),
     })
     items = sorted(items, key=lambda i: i["date"], reverse=True)[:30]
     manifest = json.dumps({"items": items}, indent=1)
@@ -2986,6 +3201,10 @@ def main():
             stories = []
 
         all_sections[category_name] = stories
+
+    # ── Worth your time ──
+    worth_read = pick_worthwhile_read(client, generated.strftime("%Y-%m-%d"))
+    print(f"\n  Worth your time: {worth_read.get('headline', 'nothing new today')}")
 
     # ── Watch topics ──
     active_topics = load_topics()
@@ -3357,7 +3576,8 @@ def main():
                          ranked_tasks=ranked_tasks,
                          personal_actions=personal_actions,
                          personal_status=personal_status,
-                         market=market, globalmkt=globalmkt)
+                         market=market, globalmkt=globalmkt,
+                         worth_read=worth_read)
     if _signin_error:
         # Say so at the top of the page rather than leaving empty Outlook tabs.
         _banner = ('<div style="background:#c0392b;color:#fff;text-align:center;'
@@ -3370,7 +3590,7 @@ def main():
     print(f"\n  Briefing saved to: {out_dir.resolve()}")
 
     # ── Archive index (D13) ──
-    update_archive(out_dir, generated, html)
+    update_archive(out_dir, generated, html, worth_read.get("link", ""))
 
     # ── Audio edition (D12) — optional, requires edge-tts ──
     audio_path = None
@@ -3405,7 +3625,9 @@ def main():
     _delivery_problems = []
     if _OUTLOOK_AVAILABLE and os.environ.get("OUTLOOK_CLIENT_ID") and os.environ.get("BRIEFING_EMAIL_TO"):
         print("\n✉️   Sending briefing email…")
-        _sent = _outlook.send_briefing_email(html, out_dir.name, generated, all_sections, email_analysis,
+        _sent = _outlook.send_briefing_email(html, out_dir.name, generated,
+                                     {"Worth your time": [worth_read] if worth_read else [], **all_sections},
+                                     email_analysis,
                                      extra_attachments=[audio_path] if audio_path else None,
                                      diagnostics=_diag.steps())
         if not _sent:
