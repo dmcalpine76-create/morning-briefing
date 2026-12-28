@@ -16,6 +16,7 @@ jobs:
       - run: pip install -q anthropic feedparser requests msal yfinance python-dotenv cryptography icalendar recurring-ical-events
       - env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          BRIEFING_DEBUG_INDEX: "1"
           BRIEFING_SITE_URL: "https://dmcalpine76-create.github.io/morning-briefing"
         run: |
           python - <<'PY'
@@ -23,7 +24,7 @@ jobs:
           c = anthropic.Anthropic(api_key=os.environ["ANTHROPIC_API_KEY"])
           def show(n, ss):
               print("\n=====", n)
-              for s in ss: print("*", s["headline"], "|", s["source"], "|", s["summary"] or "(headline only)", "|", s["significance"])
+              for s in ss: print("*", s["headline"], "|", s["source"], "|", s["summary"] or "(headline only)", "|", s["link"][:45] or "NO LINK")
           for n, m in b.CATEGORIES.items():
               items = b.fetch_category_items(m["feeds"])
               show(n, b.summarise_category(c, n, items, b.TOP_N_STORIES))
@@ -31,7 +32,4 @@ jobs:
           for t in b.load_topics():
               show(t["name"], b.summarise_topic(c, t, b.fetch_topic_items(t["keywords"], cache)))
           p = b.pick_worthwhile_read(c, "2026-12-29"); show("WORTH YOUR TIME", [p] if p else []); print(p.get("link"))
-          for u in json.load(open("briefing_settings.json"))["worth_reading"]["feeds"]: print(len(b.fetch_feed_items(u)), u)
-          r = mm.get_market_monitor(pool_items=[i for v in cache.values() for i in v], api_key=os.environ["ANTHROPIC_API_KEY"], announcements={"announcements": []})
-          print("Market Watch items:", r.get("total"), "entities:", len(r.get("entities", [])))
           PY

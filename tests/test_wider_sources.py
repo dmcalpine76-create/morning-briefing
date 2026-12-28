@@ -48,8 +48,10 @@ only_old = None
 feeds = {"u0": [item("old", "p0", age=9)]}
 only_old = b.fetch_category_items(["u0"])
 
-guess = b._clean_stories([{"headline": "Made up", "summary": "An invented sentence", "source": "X",
+guess = b._clean_stories([{"headline": "Made up headline", "summary": "An invented sentence", "source": "X",
                            "index": 1, "significance": "major"}], [item("Real headline", "afr", summary="")])[0]
+bracket = b._clean_stories([{"headline": "Real headline", "summary": "s", "index": "[1]"}], [item("Real headline", "afr")])[0]
+wrong = b._clean_stories([{"headline": "Completely different", "summary": "s", "index": 1}], [item("Real headline", "afr")])[0]
 spread = b._spread([{"publisher": "bbc", "n": i} for i in range(4)] + [{"publisher": "dw"}, {"publisher": "scmp"}], 4)
 short = b._spread([{"publisher": "bbc"}] * 5, 5)
 
@@ -87,6 +89,8 @@ CHECKS = [
     ("a search result is headline-only", g["headline_only"] and g["summary"] == ""),
     ("feed markup is stripped", m["title"] == "A bold claim" and m["summary"] == "Real text"),
     ("an invented summary is discarded", guess["summary"] == "" and guess["headline"] == "Real headline"),
+    ("an index written [1] still resolves to its link", bracket["link"].startswith("https://afr.com")),
+    ("an index pointing at another story gives no link and no summary", (wrong["link"], wrong["summary"]) == ("", "")),
     ("no more than two stories per outlet when others exist",
      sum(s["publisher"] == "bbc" for s in spread) == 2 and len(spread) == 4),
     ("the limit never leaves a section short", len(short) == 5),

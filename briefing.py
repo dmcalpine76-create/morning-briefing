@@ -391,7 +391,7 @@ def build_prompt(category_name: str, items: list[dict], top_n: int) -> str:
     )
     return f"""You are a sharp, well-informed briefing editor. 
 From the list of {len(items)} recent news items below, select the {top_n} most significant 
-stories for the category "{category_name}".
+stories for the category "{category_name}". {CATEGORY_FOCUS.get(category_name, "")}
 
 For each selected story return a JSON array with objects containing:
   - "headline": a crisp, informative headline (max 10 words)
@@ -409,6 +409,35 @@ Return ONLY the JSON array — no markdown fences, no extra text.
 NEWS ITEMS:
 {stories_text}
 """
+
+
+SOURCE_NAMES = {
+    "bbc": "BBC", "bbci": "BBC", "nytimes": "New York Times", "aljazeera": "Al Jazeera",
+    "scmp": "South China Morning Post", "nikkei": "Nikkei Asia", "euronews": "Euronews",
+    "dw": "Deutsche Welle", "france24": "France 24", "japantimes": "Japan Times",
+    "sbs": "SBS News", "abc": "ABC News", "smh": "Sydney Morning Herald", "theage": "The Age",
+    "brisbanetimes": "Brisbane Times", "theconversation": "The Conversation",
+    "theguardian": "The Guardian", "crikey": "Crikey", "businessnews": "Business News",
+    "afr": "Financial Review", "reuters": "Reuters", "investing": "Investing.com",
+    "restofworld": "Rest of World", "insidestory": "Inside Story", "lowyinstitute": "Lowy Institute",
+    "aspistrategist": "The Strategist", "warontherocks": "War on the Rocks",
+    "project-syndicate": "Project Syndicate", "aeon": "Aeon", "gamespot": "GameSpot",
+    "kotaku": "Kotaku", "itnews": "iTnews",
+}
+DEBUG_INDEX = bool(os.environ.get("BRIEFING_DEBUG_INDEX"))
+
+
+def _same_story(headline, item: dict) -> bool:
+    """False when the model's number points at a different story from its headline."""
+    words = lambda t: {w[:5] for w in re.findall(r"[a-z0-9]{3,}", str(t or "").lower())}
+    mine  = words(headline)
+    return not mine or bool(mine & words(item.get("title", "") + " " + item.get("summary", "")))
+
+
+CATEGORY_FOCUS = {
+    "Australian News": "Favour politics, policy, the economy and Queensland. Include sport, "
+                       "accidents and crime only when they are the biggest story of the day.",
+}
 
 
 def _clean_stories(raw, items: list[dict] = None) -> list[dict]:
@@ -435,20 +464,27 @@ def _clean_stories(raw, items: list[dict] = None) -> list[dict]:
             continue
         link, item = "", {}
         idx = s.get("index")
-        try:
-            i = int(idx) - 1
-            if 0 <= i < len(items):
-                item = items[i]
-                link = str(item.get("link") or "").strip()
-        except (TypeError, ValueError):
-            pass
+        # The model answers 7, "7" or "[7]". Only the first two used to resolve,
+        # which left stories with no link.
+        digits = re.search(r"\d+", str(idx if idx is not None else ""))
+        i = int(digits.group()) - 1 if digits else -1
+        if 0 <= i < len(items) and _same_story(s.get("headline"), items[i]):
+            item = items[i]
+            link = str(item.get("link") or "").strip()
+        elif DEBUG_INDEX:
+            print(f"   ?  index {idx!r} unresolved for: {s.get('headline')} -> "
+                  f"{items[i]['title'] if 0 <= i < len(items) else None}")
         headline = str(s.get("headline") or "").strip()
         summary  = str(s.get("summary") or "").strip()
         source   = str(s.get("source") or "").strip()
         if item.get("headline_only"):
             # Nothing but a headline was available, so any sentence the model
             # adds is a guess. Show the publisher's own headline and no summary.
-            headline, summary, source = item["title"], "", item["source"]
+            headline, summary = item["title"], ""
+        if item:
+            source = SOURCE_NAMES.get(item.get("publisher"), item.get("source") or source)
+        elif items:
+            summary = ""    # cannot tell what it was written from
         cleaned.append({
             "headline":     headline,
             "summary":      summary,

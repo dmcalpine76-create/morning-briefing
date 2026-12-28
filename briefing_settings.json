@@ -12,7 +12,7 @@
       "feeds": [
         "https://feeds.bbci.co.uk/news/world/rss.xml",
         "https://rss.nytimes.com/services/xml/rss/nyt/World.xml",
-        "https://www.theguardian.com/world/rss",
+        "https://news.google.com/rss/search?q=site:theguardian.com+world+when:1d&hl=en-AU&gl=AU&ceid=AU:en",
         "https://www.aljazeera.com/xml/rss/all.xml",
         "https://www.scmp.com/rss/91/feed/",
         "https://asia.nikkei.com/rss/feed/nar",
@@ -31,7 +31,7 @@
       "feeds": [
         "https://www.abc.net.au/news/feed/51120/rss.xml",
         "https://www.smh.com.au/rss/feed.xml",
-        "https://www.theguardian.com/australia-news/rss",
+        "https://news.google.com/rss/search?q=site:theguardian.com+Australia+when:1d&hl=en-AU&gl=AU&ceid=AU:en",
         "https://www.brisbanetimes.com.au/rss/feed.xml",
         "https://www.sbs.com.au/news/topic/australia/feed",
         "https://theconversation.com/au/politics/articles.atom",
@@ -46,7 +46,7 @@
         "https://www.theage.com.au/rss/business.xml",
         "https://afndaily.com.au/feed",
         "https://au.investing.com/rss/news.rss",
-        "https://www.theguardian.com/australia-news/business-australia/rss",
+        "https://news.google.com/rss/search?q=site:theguardian.com+(Australian+OR+ASX)+(business+OR+economy)+when:1d&hl=en-AU&gl=AU&ceid=AU:en",
         "https://www.abc.net.au/news/feed/51892/rss.xml",
         "https://theconversation.com/au/business/articles.atom",
         "https://www.crikey.com.au/business/feed/",
