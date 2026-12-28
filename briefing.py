@@ -911,16 +911,23 @@ def load_gas_history() -> dict:
 
 
 def update_gas_history(history: dict, au: dict, hh: dict, gsh: dict,
-                       out_dir: Path) -> dict:
-    """Append today's prices (deduped by date), cap at 30 days, write to output."""
+                       out_dir: Path, extra: dict = None) -> dict:
+    """Append today's prices (deduped by date), cap at 30 days, write to output.
+
+    extra: more daily prices for the phone widget - brent (US$/bbl),
+    gas_share (State Gas, A$) and diesel (c/L). Missing ones are left out."""
     today = datetime.date.today().isoformat()
     days = [d for d in history.get("days", []) if d.get("date") != today]
-    days.append({
+    row = {
         "date": today,
         "au":   au.get("price"),
         "hh":   hh.get("price"),
         "gsh":  gsh.get("price"),
-    })
+    }
+    for k, v in (extra or {}).items():
+        if isinstance(v, (int, float)):
+            row[k] = round(float(v), 4)
+    days.append(row)
     days = sorted(days, key=lambda d: d["date"])[-30:]
     history = {"days": days, "updated": today}
     try:
@@ -2819,6 +2826,63 @@ def _token_days_left() -> int | None:
         return None
 
 
+def _widget_prices(asx_data) -> dict:
+    """Extra daily prices for the phone widget: State Gas share price and Brent crude."""
+    out = {}
+    for s in asx_data or []:
+        if s.get("label") == "GAS":
+            try:
+                out["gas_share"] = float(str(s.get("price", "")).lstrip("$"))
+            except ValueError:
+                pass
+    try:
+        import yfinance as yf
+        price, _ = _yf_price_and_change(yf.Ticker("BZ=F"))
+        if price:
+            out["brent"] = price
+    except Exception as e:
+        print(f"   ⚠️  Brent price for widget: {e}")
+    return out
+
+
+def write_widget_status(out_dir: Path, emailed: bool, signin_ok, market) -> None:
+    """Add a "status" block to the published archive.json for the phone widget:
+    briefing emailed, Microsoft sign-in, last Week planner run, material Market Watch items.
+    Holds no email or diary content - only flags, times and public news headlines."""
+    path = out_dir / "archive.json"
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return
+    planner = None
+    try:
+        r = requests.get("https://api.github.com/repos/dmcalpine76-create/State-Gas-Planning"
+                         "/actions/workflows/weekly_plan.yml/runs?per_page=5&status=completed",
+                         headers={"Accept": "application/vnd.github+json"}, timeout=10)
+        runs = [x for x in r.json().get("workflow_runs", []) if x.get("event") == "schedule"] if r.ok else []
+        if runs:
+            planner = {"ok": runs[0].get("conclusion") == "success", "at": runs[0].get("updated_at")}
+    except Exception as e:
+        print(f"   ⚠️  Widget status: planner check failed ({e})")
+    material = []
+    for e in (market or {}).get("entities", []) or []:
+        for it in e.get("items", []) or []:
+            if it.get("grade") == "material":
+                material.append({"name": e.get("name", ""), "headline": it.get("headline", ""),
+                                 "url": it.get("url", "")})
+    manifest["status"] = {
+        "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
+        "briefing":  {"emailed": bool(emailed)},
+        "signin":    None if signin_ok is None else {"ok": bool(signin_ok)},
+        "planner":   planner,
+        "material":  material[:12],
+    }
+    try:
+        path.write_text(json.dumps(manifest, indent=1), encoding="utf-8")
+    except Exception as e:
+        print(f"   ⚠️  Widget status: could not write ({e})")
+
+
 def update_archive(out_dir: Path, generated: datetime.datetime, html: str) -> None:
     """
     D13 — maintain a 30-day briefing archive.
@@ -3168,7 +3232,8 @@ def main():
 
     # Gas price history (fetched back from the published site each run)
     gas_history = update_gas_history(load_gas_history(), gas_data or {},
-                                     hh_gas_data or {}, gsh_gas_data or {}, out_dir)
+                                     hh_gas_data or {}, gsh_gas_data or {}, out_dir,
+                                     extra=_widget_prices(asx_data))
 
     # ── Fortnight view + ranked tasks for the new tabs ──
     fortnight    = {}
@@ -3345,6 +3410,11 @@ def main():
                                      diagnostics=_diag.steps())
         if not _sent:
             _delivery_problems.append("the briefing email was not sent")
+    else:
+        _sent = False
+    write_widget_status(out_dir, _sent,
+                        None if not os.environ.get("OUTLOOK_CLIENT_ID") else not _signin_error,
+                        market)
     if _signin_error:
         _delivery_problems.append("Microsoft sign-in failed (" + _signin_error[:120] + ")")
     if _delivery_problems and os.environ.get("CI"):
