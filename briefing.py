@@ -403,6 +403,7 @@ For each selected story return a JSON array with objects containing:
 Put the most important story first. Pick each event once, and prefer established
 publications and a spread of them. If an item is marked (headline only), return an
 empty string for its "summary".
+{ACCURACY_RULE}
 
 Return ONLY the JSON array — no markdown fences, no extra text.
 
@@ -438,6 +439,19 @@ CATEGORY_FOCUS = {
     "Australian News": "Favour politics, policy, the economy and Queensland. Include sport, "
                        "accidents and crime only when they are the biggest story of the day.",
 }
+
+
+ACCURACY_RULE = (
+    "Use only facts stated in the item. Keep every number tied to exactly what the item says it "
+    "measures, including its period and starting point: never attach a running total to a different "
+    "period or event. If the item is unclear on that, leave the number's period out."
+)
+
+
+def _drop_used(items: list[dict], used: list[dict]) -> list[dict]:
+    """Leave out stories an earlier news section already carries (some feeds overlap)."""
+    links = {s["link"] for s in used if s.get("link")}
+    return [it for it in items if str(it.get("link") or "").strip() not in links]
 
 
 def _clean_stories(raw, items: list[dict] = None) -> list[dict]:
@@ -2810,6 +2824,7 @@ For each selected story return a JSON array with:
 Put the most important story first. Pick each event once, and prefer established
 publications and a spread of them. If an item is marked (headline only), return an
 empty string for its "summary".
+{ACCURACY_RULE}
 
 Return ONLY the JSON array — no markdown fences, no extra text.
 
@@ -3190,7 +3205,8 @@ def main():
     # ── Standard categories ──
     for category_name, meta in CATEGORIES.items():
         print(f"\n  Fetching: {category_name}")
-        items = fetch_category_items(meta["feeds"])
+        items = _drop_used(fetch_category_items(meta["feeds"]),
+                           [s for done in all_sections.values() for s in done])
         print(f"   {len(items)} stories fetched")
 
         if items:
