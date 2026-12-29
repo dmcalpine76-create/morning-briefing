@@ -3,7 +3,8 @@
   {
    "date": "2026-12-29",
    "label": "Tuesday 29 December 2026",
-   "file": "briefing_2026-12-29.html"
+   "file": "briefing_2026-12-29.html",
+   "read": "6163736b2a9f"
   },
   {
    "date": "2026-12-28",
@@ -65,5 +66,50 @@
    "label": "Monday 14 December 2026",
    "file": "briefing_2026-12-14.html"
   }
- ]
+ ],
+ "status": {
+  "generated": "2026-12-29T01:14:06+00:00",
+  "briefing": {
+   "emailed": true
+  },
+  "signin": {
+   "ok": true
+  },
+  "planner": {
+   "ok": true,
+   "at": "2026-12-27T14:10:03Z"
+  },
+  "material": [
+   {
+    "name": "Woodside Energy",
+    "headline": "Woodside to sell Browse LNG stake to XRG",
+    "url": "https://lngprime.com/australia-and-oceania/woodside-to-sell-browse-lng-stake-to-xrg/202135/"
+   },
+   {
+    "name": "Woodside Energy",
+    "headline": "Woodside Ships First LNG From $12.5B Project",
+    "url": "https://www.rigzone.com/news/wire/woodside_ships_first_lng_from_125b_project-25-dec-2026-185387-article/?rss=true"
+   },
+   {
+    "name": "Woodside Energy",
+    "headline": "WDS: Woodside to sell 10.67% Browse stake to XRG for $225M base",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQb1FEanA1Wndad3FSdjVSdDZPRzkxNTFzT1NOMGtCUFRUMHkwNkIzcXVpbEMycWJIdnFMSGlRNFVfZnotQWJGVzBMQ29sRXUweC0wSTA1Rm9DV3Y2Z2NPa2s1STFSZG80Q1F2dlR1QkhPamw4eWdGd3F3ZTRJUXdFYU1BMmhCTVpLR1E4Vktoc3EwZFN3cFBlZlRn?oc=5"
+   },
+   {
+    "name": "Woodside Energy",
+    "headline": "Woodside to sell 10.67% Browse stake to XRG for up to $400m",
+    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPbE1uSzIzUlJobTBpdzdIS0RoQWJnS1RLVHdDZWxqbTNqQ3lINVNPNDhKZmpoVnFVQ0EtUWcwTy11SHhyMW1pYkM0cnFuZVlCd0Y2SHpuNnYyZW92WjdXQjVPWE0ydVJGX2U4b2JfNXFJOFFmaEUyNnlWU0lhRkZvUHRYWW93TVE?oc=5"
+   },
+   {
+    "name": "Tamboran Resources",
+    "headline": "First Gas From Australia\u2019s Beetaloo Puts Shale Ambition to the Test",
+    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZzJMUGtDNENReGg2cEcyUjllRUREOWlZSzV4Y29jTF80aGxaSERCTFYwSUZnMENWSU56S1FXNnFaS181dzYyVTUxbGlvemh6NDBQTndJYXI4dDJvZVU4OVJEcENGR3pFelQ4NlBOa0l3LVBuS0o3b1hibFhrajFMdEFnTlYyWmZZdFZrSE11Tzh0RTR1TGtnT2lJUWJGQQ?oc=5"
+   },
+   {
+    "name": "Domestic gas policy",
+    "headline": "Australia\u2019s Gas Reservation Challenge: Queensland LNG Producers Offered 153 PJ to Domestic Buyers but Sold Just 12.1 PJ in First Half of 2026",
+    "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNVV9ZWjBYZHd5QkdLMXpfMWg1dW9UZExSbkNGTndpeUY5VVV1RjVLZkdpN2pKek82M0pWNHRBSWhGR2I3YUZfSmJOM2ZJbTBNdlRNYlJPODVZYWFfbFp0WFFacXYtRjFaTks3LVUyS0c1ckpwS09oQmxYWGhMSTk2LWVlV1lwdnNDMURFM2xTWDRNOHU2dVZ4djFRS2pFNEhYUDJFME1GN2dRYVA3NVptUU40TjRuVFdra19NclZPeEkycElaaGtXb1RFemZBVm93WlhaM25vUENzZ2dTRkpoR1V6bEJBaHV6Rm1kMmhuOHFfc0pMcXRmbldGWHJsNjZ3Tkh5ZGJyc1N0Nk9GeFZJ?oc=5"
+   }
+  ]
+ }
 }
