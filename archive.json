@@ -74,7 +74,7 @@
   }
  ],
  "status": {
-  "generated": "2026-12-30T00:42:28+00:00",
+  "generated": "2026-12-30T02:47:04+00:00",
   "briefing": {
    "emailed": true
   },
@@ -112,22 +112,37 @@
     "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVVd5cW9KVE5RNWt0eVFEeGZwaEpfSjg4YktOVzhXa0RoSE1ZbVJ6WGc1dXBZNnNJM0FPendWUmhhbWZKb0hVQk5sX0I3ME12S19YdW93MlhiRmR6amJVQjRDYzBNSDkxNFFzLXVobXRBOGhQeHJwQlpiSV9SME9HcWRxcGtfMGFSMi1BN0QwR2YweG0tdzF4UVpVazJscFNCSkxXLV9CZzh0a2NoTTI4dXZQYw?oc=5"
    },
    {
-    "name": "Santos",
-    "headline": "Santos (ASX:STO) Reaches Final Investment Decision on Papua LNG",
-    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRVdBZTRQWU1kdU1iNFZRc3VUYmNYbWw1QlFNdDBEc0hCSS1vSllqMEVZLUpTMUVwODNxOGZtcVlFcW1MYkU4TC10U2tZOGJFN3VfVmVkbGRFVFRrNXBaZm9QMHFaTzM2R1dsUHJoalhFNG1yREl3R0MtekZmRHE0dzlGM0RlMDg2Q3hNZHZEc2NDMl84YW5hUUtDZ1lzdkhHYXNJYg?oc=5"
+    "name": "Elixir Energy",
+    "headline": "Elixir Energy (ASX:EXR): ASX Listed Gas Explorer Rebuilds Its Taroom Gas Stake",
+    "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOMEVELWQtaEZaWFJld2J6QWo3UUtMZnVyTkdkdWhSSW9XMG9OMjdKdTJKYWw1OF9TNFlZeG9hMGV3YUFsNXY3eGw3dWdJQUxoTEZxbXh5enJWbmt4YmZfSllkamRtQTNGWDdkbjRhYkljS3d0R2RGTnRVUFg1RE80WGFaOUE0Wk9Ed2xyWjdoZDVRM0R1NGdQMk1Md2RVb0pVTWxMUlZHN0Zld21hWXl0Y1NGeGZmem8?oc=5"
    },
    {
-    "name": "Amplitude Energy",
-    "headline": "Amplitude Energy (ASX:AEL) Completes Nestor Well and Cuts Capex Outlook",
-    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQenAxWUhPb0kyYW5XSE5kc2t1TlVMcmRiSElQT1pxTVc0RHJrZ2dkUmFFMU1BeG5OeWJRUGx6dEhjYmRZajNVa2pNT2VPZWpIQVY4NFQ3LU0yc2R0ejlzaTRDOFliX2IwSm5iWDJQdHFvRldKUjlIaFVkQnA3X3ZYWFNBc3M2MUlqcXRHUVdGNmxQbEtQUEhsZkJvVWpKOVZvMWNHQlpXLVRkd05jamFN?oc=5"
+    "name": "Strike Energy",
+    "headline": "Strike Energy (ASX:STX): ASX Listed Gas Developer Funds Its Gas Shift",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNNEJXU3FjOFFGa0J5dDdSemFpMF9MWVljcVhEeU1BUThTYlF0S2tUQWdNZndlYzc3aElfbGZfdnEyUk5RSVBTQnI0d25PekNNa1ZqQU5oWXI0MWp5Q0NJelVGT2I5ZDl3c2dzRXA2c2xLRFMzdEw5TG5KQVEzRGZHUDlIS09Ed0plNDl5TmE5dFhzZzRZZUtDRU1mUE1vM1o4STZuTVJqZmpaREk?oc=5"
+   },
+   {
+    "name": "Strike Energy",
+    "headline": "Strike Energy (ASX:STX): ASX Listed Gas Developer Readies Its Plant for Opening Cash Flow",
+    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWE1mWGlHTGJVMU9MX0t4MFhJeENrWTR0VkV0NFNPbmlOVTJ6Z2Rhd1M3Y250TEpadDctdlhYd0xIYUtjTzlVSlZRZ0JuRGtvZnAyVmJIeTZiVUNTNVA1bW1yZE4weU5abFJqQkFaYUZJMW9WcVp3RHMxaWtMZXJvSUo5MldKRC00clJySW9vaF9vMGpKNXM5TWVRa2lRd2tJQlZuYmZRVHNXeXFzOG9vMUZ0WEVteWxFMFM2VjRRaE0zOHlYdG1F?oc=5"
+   },
+   {
+    "name": "Strike Energy",
+    "headline": "Strike Energy (ASX:STX) Raises Capital as Hancock Energy Takes a Stake",
+    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSTBLN0dfNHA3dXFFRHV6eFVJVnU3VmFOejBFOXB4X3NvdTlIaWFrdFYxUTdzOTBRNkxaMlBRT09tbmZUanBLLVllVE5LRVVFeUZ3cDFBbk5RQWhRMnRSS3dHZzZMZjhrNWViY2tUTWdZcm1MaEFxQVFyUmZzM2h1SVIyWUtYTTBNN1E3bFlyWXloSE1UVUZoeTVZLW1MYWhzODB2LXoyandoR3JRR3c?oc=5"
+   },
+   {
+    "name": "Strike Energy",
+    "headline": "Strike Energy (ASX:STX): ASX Listed Gas Developer Funds Faster Perth Basin Gas",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxORmJhQmFVLWw3VW0xTG55UW83NzVzUVphQ0dOLTN1TjhoLUdCUXR1YXNHVXpCVDliT2lqZ2prMUtEZHg1N2FaU1U2bW16eDF1R0NPN0VXUUpMS1BVMkNyQlNLcXNlNEdpOGpORHlXSHg2T29nN1FUTm04VFo5YUVFVFI0Y293bmRfMWdvQ3hudDg1TWQweVRnbVBxQldOYXJtVGZnSngta290cWtFQlVjX09zRFkzcGd5?oc=5"
+   },
+   {
+    "name": "Mineral Resources",
+    "headline": "Strike Energy (ASX:STX): ASX Listed Gas Developer Funds Faster Perth Basin Gas",
+    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxORmJhQmFVLWw3VW0xTG55UW83NzVzUVphQ0dOLTN1TjhoLUdCUXR1YXNHVXpCVDliT2lqZ2prMUtEZHg1N2FaU1U2bW16eDF1R0NPN0VXUUpMS1BVMkNyQlNLcXNlNEdpOGpORHlXSHg2T29nN1FUTm04VFo5YUVFVFI0Y293bmRfMWdvQ3hudDg1TWQweVRnbVBxQldOYXJtVGZnSngta290cWtFQlVjX09zRFkzcGd5?oc=5"
    },
    {
     "name": "APA Group",
-    "headline": "APA Group (ASX:APA): ASX 100 Pipeline Owner Weighs Its AGL Gas Deal",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNLTBxRVZWLUxRMmFWeXVNa29NaktwZEJHa0M2R1J0NmVMbURUS0QzQjh4VVFDbW92Vm1HSEV1SlBmb1Jsclo3SUxhdWE5elllNmFmZVhrM3VvR2Z4Vk1icXZWYlpFUGx0SGc1Yld5Uk81aGJ2NC1RdmNWdTFPOUVOaUlaVHhIUGt2VjRDRXlNenRkTnQ3YUxiTVJMakFObzFKRWMtOGtFVkx2U0k?oc=5"
-   },
-   {
-    "name": "AGL Energy",
     "headline": "APA Group (ASX:APA): ASX 100 Pipeline Owner Weighs Its AGL Gas Deal",
     "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNLTBxRVZWLUxRMmFWeXVNa29NaktwZEJHa0M2R1J0NmVMbURUS0QzQjh4VVFDbW92Vm1HSEV1SlBmb1Jsclo3SUxhdWE5elllNmFmZVhrM3VvR2Z4Vk1icXZWYlpFUGx0SGc1Yld5Uk81aGJ2NC1RdmNWdTFPOUVOaUlaVHhIUGt2VjRDRXlNenRkTnQ3YUxiTVJMakFObzFKRWMtOGtFVkx2U0k?oc=5"
    }
