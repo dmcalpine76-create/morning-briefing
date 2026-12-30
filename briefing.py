@@ -3058,7 +3058,7 @@ def _widget_prices(asx_data) -> dict:
     """Extra daily prices for the phone widget: State Gas share price and Brent crude."""
     out = {}
     for s in asx_data or []:
-        if s.get("label") == "GAS":
+        if s.get("sym") == "GAS.AX":  # not the label: settings can rename it
             try:
                 out["gas_share"] = float(str(s.get("price", "")).lstrip("$"))
             except ValueError:
