@@ -1,6 +1,12 @@
 {
  "items": [
   {
+   "date": "2026-12-30",
+   "label": "Wednesday 30 December 2026",
+   "file": "briefing_2026-12-30.html",
+   "read": "3246076de4fb"
+  },
+  {
    "date": "2026-12-29",
    "label": "Tuesday 29 December 2026",
    "file": "briefing_2026-12-29.html",
@@ -68,7 +74,7 @@
   }
  ],
  "status": {
-  "generated": "2026-12-29T04:19:40+00:00",
+  "generated": "2026-12-30T00:42:28+00:00",
   "briefing": {
    "emailed": true
   },
@@ -81,39 +87,49 @@
   },
   "material": [
    {
-    "name": "Woodside Energy",
-    "headline": "WDS: Woodside to sell 10.67% Browse stake to XRG for $225M base",
-    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQb1FEanA1Wndad3FSdjVSdDZPRzkxNTFzT1NOMGtCUFRUMHkwNkIzcXVpbEMycWJIdnFMSGlRNFVfZnotQWJGVzBMQ29sRXUweC0wSTA1Rm9DV3Y2Z2NPa2s1STFSZG80Q1F2dlR1QkhPamw4eWdGd3F3ZTRJUXdFYU1BMmhCTVpLR1E4Vktoc3EwZFN3cFBlZlRn?oc=5"
+    "name": "State Gas",
+    "headline": "Application for quotation of securities - GAS",
+    "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.gas"
    },
    {
-    "name": "Woodside Energy",
-    "headline": "Woodside to sell 10.67% Browse stake to XRG for up to $400m",
-    "url": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPbE1uSzIzUlJobTBpdzdIS0RoQWJnS1RLVHdDZWxqbTNqQ3lINVNPNDhKZmpoVnFVQ0EtUWcwTy11SHhyMW1pYkM0cnFuZVlCd0Y2SHpuNnYyZW92WjdXQjVPWE0ydVJGX2U4b2JfNXFJOFFmaEUyNnlWU0lhRkZvUHRYWW93TVE?oc=5"
+    "name": "State Gas",
+    "headline": "Cleansing Notice",
+    "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.gas"
    },
    {
-    "name": "Strike Energy",
-    "headline": "Strike Energy (ASX:STX) Raises Capital as Hancock Energy Takes a Stake",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSTBLN0dfNHA3dXFFRHV6eFVJVnU3VmFOejBFOXB4X3NvdTlIaWFrdFYxUTdzOTBRNkxaMlBRT09tbmZUanBLLVllVE5LRVVFeUZ3cDFBbk5RQWhRMnRSS3dHZzZMZjhrNWViY2tUTWdZcm1MaEFxQVFyUmZzM2h1SVIyWUtYTTBNN1E3bFlyWXloSE1UVUZoeTVZLW1MYWhzODB2LXoyandoR3JRR3c?oc=5"
+    "name": "State Gas",
+    "headline": "State Gas Limited Issues Cleansing Notice for 128.3 Million Placement Shares Issued 24 and 29 December 2026",
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOTGZlOEZ5ZjhPR2VnbDl1azExSnVDbkU4T1JFaU50dzJVWTN5XzFYTUpGQ243cHhwSEFKbkVEOGpxbUlfbnA0RWQzeGx4Wmh1MF9QR1BUMGIxZTdfSTZfTXQ5UEZsZ2NDcFFOcmRDbU1Ca3pZRDdZRG40dnlPTWk5V0xyTE4xZ2ZVT2l2N256OVpqLXM5OHY1UTFFTnp1dFJhQ3p3SmZ0Rlh2SVVVSVNGX3piMzQyNG1kNEljeUxvWU10NXdwNmVNU0FaQmpmd0R3akpFOHpzUmt3ZGR4VjVLR2hR?oc=5"
    },
    {
-    "name": "Strike Energy",
-    "headline": "Strike Energy (ASX:STX): ASX Listed Gas Developer Funds Faster Perth Basin Gas",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxORmJhQmFVLWw3VW0xTG55UW83NzVzUVphQ0dOLTN1TjhoLUdCUXR1YXNHVXpCVDliT2lqZ2prMUtEZHg1N2FaU1U2bW16eDF1R0NPN0VXUUpMS1BVMkNyQlNLcXNlNEdpOGpORHlXSHg2T29nN1FUTm04VFo5YUVFVFI0Y293bmRfMWdvQ3hudDg1TWQweVRnbVBxQldOYXJtVGZnSngta290cWtFQlVjX09zRFkzcGd5?oc=5"
+    "name": "State Gas",
+    "headline": "State Gas Limited Applies to Quote 29.4 Million Placement Shares at $0.0034 Each",
+    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPS1pMN2NHeHFtV0xOWlFTaC1PSC00NkNNWkwzWXVrbEM5MWtKd1hKV1J0bW9iMFN0NmhkelFLU0VHU0tjWmlnTjd6bks1bFNOLUlwWUVBNjBDeUlXUElFNE54RjJ0UFA4TzNVSWdUV0NncUtyejhkaHRxU2l0c0FRUG8xMWJfM09yV1VTeUduR1ppcHU2ZUZobmFlSEVCV2o2MTlRdjJXX0dHbHp3aTdkcGxrdXdzS0lrR1k0?oc=5"
    },
    {
-    "name": "Tamboran Resources",
-    "headline": "First Gas From Australia\u2019s Beetaloo Puts Shale Ambition to the Test",
-    "url": "https://news.google.com/rss/articles/CBMingFBVV95cUxQZzJMUGtDNENReGg2cEcyUjllRUREOWlZSzV4Y29jTF80aGxaSERCTFYwSUZnMENWSU56S1FXNnFaS181dzYyVTUxbGlvemh6NDBQTndJYXI4dDJvZVU4OVJEcENGR3pFelQ4NlBOa0l3LVBuS0o3b1hibFhrajFMdEFnTlYyWmZZdFZrSE11Tzh0RTR1TGtnT2lJUWJGQQ?oc=5"
+    "name": "Omega Oil & Gas",
+    "headline": "Beach Energy (ASX:BPT): ASX 200 Gas Producer Builds Its Taroom Trough Role",
+    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVVd5cW9KVE5RNWt0eVFEeGZwaEpfSjg4YktOVzhXa0RoSE1ZbVJ6WGc1dXBZNnNJM0FPendWUmhhbWZKb0hVQk5sX0I3ME12S19YdW93MlhiRmR6amJVQjRDYzBNSDkxNFFzLXVobXRBOGhQeHJwQlpiSV9SME9HcWRxcGtfMGFSMi1BN0QwR2YweG0tdzF4UVpVazJscFNCSkxXLV9CZzh0a2NoTTI4dXZQYw?oc=5"
    },
    {
-    "name": "Mineral Resources",
-    "headline": "Strike Energy (ASX:STX): ASX Listed Gas Developer Funds Faster Perth Basin Gas",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxORmJhQmFVLWw3VW0xTG55UW83NzVzUVphQ0dOLTN1TjhoLUdCUXR1YXNHVXpCVDliT2lqZ2prMUtEZHg1N2FaU1U2bW16eDF1R0NPN0VXUUpMS1BVMkNyQlNLcXNlNEdpOGpORHlXSHg2T29nN1FUTm04VFo5YUVFVFI0Y293bmRfMWdvQ3hudDg1TWQweVRnbVBxQldOYXJtVGZnSngta290cWtFQlVjX09zRFkzcGd5?oc=5"
+    "name": "Santos",
+    "headline": "Santos (ASX:STO) Reaches Final Investment Decision on Papua LNG",
+    "url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQRVdBZTRQWU1kdU1iNFZRc3VUYmNYbWw1QlFNdDBEc0hCSS1vSllqMEVZLUpTMUVwODNxOGZtcVlFcW1MYkU4TC10U2tZOGJFN3VfVmVkbGRFVFRrNXBaZm9QMHFaTzM2R1dsUHJoalhFNG1yREl3R0MtekZmRHE0dzlGM0RlMDg2Q3hNZHZEc2NDMl84YW5hUUtDZ1lzdkhHYXNJYg?oc=5"
    },
    {
-    "name": "Domestic gas policy",
-    "headline": "Australia\u2019s Gas Reservation Challenge: Queensland LNG Producers Offered 153 PJ to Domestic Buyers but Sold Just 12.1 PJ in First Half of 2026",
-    "url": "https://news.google.com/rss/articles/CBMijwJBVV95cUxNVV9ZWjBYZHd5QkdLMXpfMWg1dW9UZExSbkNGTndpeUY5VVV1RjVLZkdpN2pKek82M0pWNHRBSWhGR2I3YUZfSmJOM2ZJbTBNdlRNYlJPODVZYWFfbFp0WFFacXYtRjFaTks3LVUyS0c1ckpwS09oQmxYWGhMSTk2LWVlV1lwdnNDMURFM2xTWDRNOHU2dVZ4djFRS2pFNEhYUDJFME1GN2dRYVA3NVptUU40TjRuVFdra19NclZPeEkycElaaGtXb1RFemZBVm93WlhaM25vUENzZ2dTRkpoR1V6bEJBaHV6Rm1kMmhuOHFfc0pMcXRmbldGWHJsNjZ3Tkh5ZGJyc1N0Nk9GeFZJ?oc=5"
+    "name": "Amplitude Energy",
+    "headline": "Amplitude Energy (ASX:AEL) Completes Nestor Well and Cuts Capex Outlook",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQenAxWUhPb0kyYW5XSE5kc2t1TlVMcmRiSElQT1pxTVc0RHJrZ2dkUmFFMU1BeG5OeWJRUGx6dEhjYmRZajNVa2pNT2VPZWpIQVY4NFQ3LU0yc2R0ejlzaTRDOFliX2IwSm5iWDJQdHFvRldKUjlIaFVkQnA3X3ZYWFNBc3M2MUlqcXRHUVdGNmxQbEtQUEhsZkJvVWpKOVZvMWNHQlpXLVRkd05jamFN?oc=5"
+   },
+   {
+    "name": "APA Group",
+    "headline": "APA Group (ASX:APA): ASX 100 Pipeline Owner Weighs Its AGL Gas Deal",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNLTBxRVZWLUxRMmFWeXVNa29NaktwZEJHa0M2R1J0NmVMbURUS0QzQjh4VVFDbW92Vm1HSEV1SlBmb1Jsclo3SUxhdWE5elllNmFmZVhrM3VvR2Z4Vk1icXZWYlpFUGx0SGc1Yld5Uk81aGJ2NC1RdmNWdTFPOUVOaUlaVHhIUGt2VjRDRXlNenRkTnQ3YUxiTVJMakFObzFKRWMtOGtFVkx2U0k?oc=5"
+   },
+   {
+    "name": "AGL Energy",
+    "headline": "APA Group (ASX:APA): ASX 100 Pipeline Owner Weighs Its AGL Gas Deal",
+    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNLTBxRVZWLUxRMmFWeXVNa29NaktwZEJHa0M2R1J0NmVMbURUS0QzQjh4VVFDbW92Vm1HSEV1SlBmb1Jsclo3SUxhdWE5elllNmFmZVhrM3VvR2Z4Vk1icXZWYlpFUGx0SGc1Yld5Uk81aGJ2NC1RdmNWdTFPOUVOaUlaVHhIUGt2VjRDRXlNenRkTnQ3YUxiTVJMakFObzFKRWMtOGtFVkx2U0k?oc=5"
    }
   ]
  }
