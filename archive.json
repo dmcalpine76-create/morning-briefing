@@ -1,6 +1,12 @@
 {
  "items": [
   {
+   "date": "2026-12-31",
+   "label": "Thursday 31 December 2026",
+   "file": "briefing_2026-12-31.html",
+   "read": "830673be3046"
+  },
+  {
    "date": "2026-12-30",
    "label": "Wednesday 30 December 2026",
    "file": "briefing_2026-12-30.html",
@@ -74,7 +80,7 @@
   }
  ],
  "status": {
-  "generated": "2026-12-30T02:47:04+00:00",
+  "generated": "2026-12-30T20:36:41+00:00",
   "briefing": {
    "emailed": true
   },
@@ -87,29 +93,14 @@
   },
   "material": [
    {
-    "name": "State Gas",
-    "headline": "Application for quotation of securities - GAS",
-    "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.gas"
+    "name": "Comet Ridge",
+    "headline": "Comet Ridge (ASX:COI) Takes Full Control of the Mahalo Gas Hub",
+    "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxNZ184bHIyUThvTEktZUlJN0djQnV4X3doY1RWSWhKcGVGS2tmNnVOUmhLaGNkUTJfcWpvTlBxZlBPbUNid2dNOTNHTHJteU5ieERwb0FzSlB0eVFkY25hTWxfXzZCdGVoWElLY2tJQ2dqOE5saktVQVpKUlFUSGJJRkRab2NDRmVUNkdTemhiUkphaEMxLTlGV053?oc=5"
    },
    {
-    "name": "State Gas",
-    "headline": "Cleansing Notice",
-    "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.gas"
-   },
-   {
-    "name": "State Gas",
-    "headline": "State Gas Limited Issues Cleansing Notice for 128.3 Million Placement Shares Issued 24 and 29 December 2026",
-    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOTGZlOEZ5ZjhPR2VnbDl1azExSnVDbkU4T1JFaU50dzJVWTN5XzFYTUpGQ243cHhwSEFKbkVEOGpxbUlfbnA0RWQzeGx4Wmh1MF9QR1BUMGIxZTdfSTZfTXQ5UEZsZ2NDcFFOcmRDbU1Ca3pZRDdZRG40dnlPTWk5V0xyTE4xZ2ZVT2l2N256OVpqLXM5OHY1UTFFTnp1dFJhQ3p3SmZ0Rlh2SVVVSVNGX3piMzQyNG1kNEljeUxvWU10NXdwNmVNU0FaQmpmd0R3akpFOHpzUmt3ZGR4VjVLR2hR?oc=5"
-   },
-   {
-    "name": "State Gas",
-    "headline": "State Gas Limited Applies to Quote 29.4 Million Placement Shares at $0.0034 Each",
-    "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPS1pMN2NHeHFtV0xOWlFTaC1PSC00NkNNWkwzWXVrbEM5MWtKd1hKV1J0bW9iMFN0NmhkelFLU0VHU0tjWmlnTjd6bks1bFNOLUlwWUVBNjBDeUlXUElFNE54RjJ0UFA4TzNVSWdUV0NncUtyejhkaHRxU2l0c0FRUG8xMWJfM09yV1VTeUduR1ppcHU2ZUZobmFlSEVCV2o2MTlRdjJXX0dHbHp3aTdkcGxrdXdzS0lrR1k0?oc=5"
-   },
-   {
-    "name": "Omega Oil & Gas",
-    "headline": "Beach Energy (ASX:BPT): ASX 200 Gas Producer Builds Its Taroom Trough Role",
-    "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPVVd5cW9KVE5RNWt0eVFEeGZwaEpfSjg4YktOVzhXa0RoSE1ZbVJ6WGc1dXBZNnNJM0FPendWUmhhbWZKb0hVQk5sX0I3ME12S19YdW93MlhiRmR6amJVQjRDYzBNSDkxNFFzLXVobXRBOGhQeHJwQlpiSV9SME9HcWRxcGtfMGFSMi1BN0QwR2YweG0tdzF4UVpVazJscFNCSkxXLV9CZzh0a2NoTTI4dXZQYw?oc=5"
+    "name": "Elixir Energy",
+    "headline": "Elixir Energy (ASX:EXR): Beach Farm-Out and a February Vote on the Board",
+    "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOX1k1emdiaFAxNElKeGtsVDNqLTNUb1R6VlhncGtfdkRUSHI1eHdCS19HZkV6SDkzSlRpNUw2NnhOWWNHSi1VYXZUSGN4RWVzaTBoYUhjaTJqcWJoSVUtTW53OFlJU0kzRVB4aHlNcFZXU2lFT2x4M0w3R05jSFpYTjNYbkdWeGRmQUJKcy1yd2lER0xXMFIwWXZuR2pfSVhUemNQQjl3?oc=5"
    },
    {
     "name": "Elixir Energy",
@@ -117,34 +108,49 @@
     "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOMEVELWQtaEZaWFJld2J6QWo3UUtMZnVyTkdkdWhSSW9XMG9OMjdKdTJKYWw1OF9TNFlZeG9hMGV3YUFsNXY3eGw3dWdJQUxoTEZxbXh5enJWbmt4YmZfSllkamRtQTNGWDdkbjRhYkljS3d0R2RGTnRVUFg1RE80WGFaOUE0Wk9Ed2xyWjdoZDVRM0R1NGdQMk1Md2RVb0pVTWxMUlZHN0Zld21hWXl0Y1NGeGZmem8?oc=5"
    },
    {
-    "name": "Strike Energy",
-    "headline": "Strike Energy (ASX:STX): ASX Listed Gas Developer Funds Its Gas Shift",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNNEJXU3FjOFFGa0J5dDdSemFpMF9MWVljcVhEeU1BUThTYlF0S2tUQWdNZndlYzc3aElfbGZfdnEyUk5RSVBTQnI0d25PekNNa1ZqQU5oWXI0MWp5Q0NJelVGT2I5ZDl3c2dzRXA2c2xLRFMzdEw5TG5KQVEzRGZHUDlIS09Ed0plNDl5TmE5dFhzZzRZZUtDRU1mUE1vM1o4STZuTVJqZmpaREk?oc=5"
+    "name": "Santos",
+    "headline": "Santos (ASX:STO) Has Barossa and Pikka Producing as Guidance Narrows",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNc2lWb0Q4UEtyOUN6YWZtQ1Y4eHRGXy1mbTdWWTdhWVBkSzhZZHJUMjFpaVNSZVZhNFJEMFBSTHFvVW1EaXA2d2NSQjc3NkdtRXJFTkJjQ3dOZlBCX0JWWnJfdEwzWGJHVlpLejE2RXZmMDBSV1B0Z3ptZDM0dDBodUhoOElxc0JDYW9Xc0hzeThPanZtMW9RS0d6Q0JYYzE4OUFRckVhTU9jZlNISGFZ?oc=5"
    },
    {
-    "name": "Strike Energy",
-    "headline": "Strike Energy (ASX:STX): ASX Listed Gas Developer Readies Its Plant for Opening Cash Flow",
-    "url": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQWE1mWGlHTGJVMU9MX0t4MFhJeENrWTR0VkV0NFNPbmlOVTJ6Z2Rhd1M3Y250TEpadDctdlhYd0xIYUtjTzlVSlZRZ0JuRGtvZnAyVmJIeTZiVUNTNVA1bW1yZE4weU5abFJqQkFaYUZJMW9WcVp3RHMxaWtMZXJvSUo5MldKRC00clJySW9vaF9vMGpKNXM5TWVRa2lRd2tJQlZuYmZRVHNXeXFzOG9vMUZ0WEVteWxFMFM2VjRRaE0zOHlYdG1F?oc=5"
+    "name": "Santos",
+    "headline": "Australia\u2019s Santos Signs Two Separate LNG Agreements With POSCO Steel and Western LNG",
+    "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNY2NTZHBibEE0MDJ1MlNSLXhjdGkxMlJkNmRXTjFvcVgza3J0Mk05bllQMXA0SkNQN293cHJuX09jN0ltZWhiNXZfaEVsUTd0VTlhcVBrVTFMNEM2UEFfYV9oWld2WWlodFE1YWJJdzdhSFdpM19Ld3VEU2F1b24xSU1teEwtWkZTakEzRWlUYkNyQVppanUzbEFHSDdOT0tiYThpcExGTXZjLUoybV84c2JmNzhjQQ?oc=5"
    },
    {
-    "name": "Strike Energy",
-    "headline": "Strike Energy (ASX:STX) Raises Capital as Hancock Energy Takes a Stake",
-    "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNSTBLN0dfNHA3dXFFRHV6eFVJVnU3VmFOejBFOXB4X3NvdTlIaWFrdFYxUTdzOTBRNkxaMlBRT09tbmZUanBLLVllVE5LRVVFeUZ3cDFBbk5RQWhRMnRSS3dHZzZMZjhrNWViY2tUTWdZcm1MaEFxQVFyUmZzM2h1SVIyWUtYTTBNN1E3bFlyWXloSE1UVUZoeTVZLW1MYWhzODB2LXoyandoR3JRR3c?oc=5"
+    "name": "Beach Energy",
+    "headline": "Ceasing to be a substantial holder",
+    "url": "https://www.asx.com.au/markets/trade-our-cash-market/announcements.bpt"
    },
    {
-    "name": "Strike Energy",
-    "headline": "Strike Energy (ASX:STX): ASX Listed Gas Developer Funds Faster Perth Basin Gas",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxORmJhQmFVLWw3VW0xTG55UW83NzVzUVphQ0dOLTN1TjhoLUdCUXR1YXNHVXpCVDliT2lqZ2prMUtEZHg1N2FaU1U2bW16eDF1R0NPN0VXUUpMS1BVMkNyQlNLcXNlNEdpOGpORHlXSHg2T29nN1FUTm04VFo5YUVFVFI0Y293bmRfMWdvQ3hudDg1TWQweVRnbVBxQldOYXJtVGZnSngta290cWtFQlVjX09zRFkzcGd5?oc=5"
+    "name": "Vintage Energy",
+    "headline": "Vintage Energy (ASX:VEN) Lines Up a New Loan to Reset Its Gas Fields",
+    "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNN0JFYVl3dmZNZ2UwTXFxVVA3NjRWZGxtWHdKYm9nd01iQzV3UXhxeVN1LXAxTGlQOE42Ukhsb2xvaW1SMHJJcG9MTVV2Q08yWUhHbXZLM29NckdnMEtRLXpfRGZnb3dsdVNKMDgzWmNlVk9DbHQwdmhHWk93MTNRbnJIWGloeXBKZUpfVmdZNmx0cTVCVTRWekZZZjZzM1FTckE?oc=5"
    },
    {
-    "name": "Mineral Resources",
-    "headline": "Strike Energy (ASX:STX): ASX Listed Gas Developer Funds Faster Perth Basin Gas",
-    "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxORmJhQmFVLWw3VW0xTG55UW83NzVzUVphQ0dOLTN1TjhoLUdCUXR1YXNHVXpCVDliT2lqZ2prMUtEZHg1N2FaU1U2bW16eDF1R0NPN0VXUUpMS1BVMkNyQlNLcXNlNEdpOGpORHlXSHg2T29nN1FUTm04VFo5YUVFVFI0Y293bmRfMWdvQ3hudDg1TWQweVRnbVBxQldOYXJtVGZnSngta290cWtFQlVjX09zRFkzcGd5?oc=5"
+    "name": "Central Petroleum",
+    "headline": "Central Petroleum (ASX:CTP) Faces A$5 Million Drilling Blowout as Gas Flow Remains Uncertain",
+    "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOaGFYSmlhRkFHYlBwMkQ1YlMwcHdUYnNkRlFLOUI4eWd4WlFJM1pGNzR1a2ZoVFlKX3ZWYzY3dGZheEVRRU1LTmNaUGhTNlRZRHBHZGt2VzcxVE56VzJ4bzkxbktpWEIzQ1dYSGMwQnpLMk42ZEZPSEhKNHRmdGttWUlDT1dZbVhS?oc=5"
    },
    {
-    "name": "APA Group",
-    "headline": "APA Group (ASX:APA): ASX 100 Pipeline Owner Weighs Its AGL Gas Deal",
-    "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNLTBxRVZWLUxRMmFWeXVNa29NaktwZEJHa0M2R1J0NmVMbURUS0QzQjh4VVFDbW92Vm1HSEV1SlBmb1Jsclo3SUxhdWE5elllNmFmZVhrM3VvR2Z4Vk1icXZWYlpFUGx0SGc1Yld5Uk81aGJ2NC1RdmNWdTFPOUVOaUlaVHhIUGt2VjRDRXlNenRkTnQ3YUxiTVJMakFObzFKRWMtOGtFVkx2U0k?oc=5"
+    "name": "Central Petroleum",
+    "headline": "Central Petroleum Palm Valley Two-Well Drilling Programme Costs $31 Million, $5 Million Above Budget",
+    "url": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxONEl0UUFmRTdWYXNDemVxRVhaNW9zdjV3aWU4aC1mQ0ZzTzRpcWVyemZMZC1Pd3FiRXpGV3VhTmhBcXhzVzhCLVhUeUc2dmNjd2NmcU5QZmdBMkRhelUycThHMjIyWDFLQU45Yk12YWdCVWEtLVNfNW5Gd0VKZzc0Rl9ZdHFVSDFYbkZzZjRldmpKcTZ4Z2tlM0VKeGZpOElzdDh1VTl6WTFNRXc2ekp1TGZMNWh2NC1ZZDlxcGQ5TUpvaFJ6bWJkLVJKU01wZUI5N2FhanZR?oc=5"
+   },
+   {
+    "name": "Central Petroleum",
+    "headline": "Echelon Resources Reports No Productive Flow from PV-14 and PV-15 Appraisal Wells at Palm Valley Gas Field",
+    "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQU1dkZm83VDRpNWdFLV9pRk8yVFAwNHhKTFp4ZFdCQnpwWkJmU1dWM01vUDczb3VpdkpYWHppQk4teXhpVVBfQlNKb0VXektweFNDQXAyLU5rcmpwQXg1VU12NFd0RU8tTjZVZWNBajlNb1kybU1jQkl5NUVnYlRpUGpXd21WX294d1JqRFVaVnBVYnVGTWg5TlVFNlVCV1BzaC1SU0k4VXc3MEZFUGs2NVJROWdicy15amYwaXQybV9vTGRlaHdrLW91Qm5rUTF1ajhCMm0zNGNzeElDbVhCOTh3?oc=5"
+   },
+   {
+    "name": "Woodside Energy",
+    "headline": "Woodside Energy (ASX:WDS) Ships Initial Scarborough LNG Cargo to Japan",
+    "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOTTlMZFl1bTJ3RHdyaGV6aG05Z1VxdEppMENwcFJDN0NaejN1bHpvTGJwc0pSeU5Wd2NibUxVOWR5MlhnX21ndDFJWS1yTlVCUmxtVWZKa0VCU0xSdVVSSnR3OGl4MG9UUUhtajR3eG1fd0NOQ0w0aHFyLTREU0c5T3k4bUxkUG5icHRhWW9WdDd5emVjVm9CaFNhclY4dEl2YUZhaXhvUEJKaUplZjFmQQ?oc=5"
+   },
+   {
+    "name": "Tamboran Resources",
+    "headline": "Beetaloo Energy (ASX:BTL) Moves Carpentaria Toward Commissioning and First Gas",
+    "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQVzl4UFRXRXJLS1pyQjFDY1FwcXVJRzlnZjZtZnVjQkkwTGJjd3lyLTlCVkhYSTRBX2hlNUF5dDlYREtvclhqalRqSWpwdm84TGxwSmxhRExWLU1jRGtNdHhzTkRaR3oxYmdUS0dBa3J6QU1yTlAwZEg4Y01feXJCSDZ3YVgxSmNUdENMeFhCTG94Vjh6UkJ0NmhieHYxczNwUTFpbWQ0dmczbWF1MGdZ?oc=5"
    }
   ]
  }
