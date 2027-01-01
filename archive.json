@@ -86,23 +86,15 @@
   }
  ],
  "status": {
-  "generated": "2027-01-01T00:37:50+00:00",
+  "generated": "2027-01-01T02:51:47+00:00",
   "briefing": {
    "emailed": true
   },
   "signin": {
    "ok": true
   },
-  "planner": {
-   "ok": true,
-   "at": "2026-12-27T14:10:03Z"
-  },
+  "planner": null,
   "material": [
-   {
-    "name": "Santos",
-    "headline": "Santos (ASX:STO) Closes Out the Year With Its Papua LNG Project Finally Approved",
-    "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOd19IVVhOMS03RmhCVXAyRVdjOURoTm1fSnBDaVpXaWo4X3Z0RlZ6aWVPZldZN0t1d0hxRlJPT3JiY0hvaEY0Tm0wc3drUFI3QzFIcWs1X19PTTk1S25vN3A1X0tEbEl3bjFZZGgzQU4yM0FSVEN1Y0YxeUpmVU43b3Bka0xGak1lR2hDNE1EOVk1cExZbVNyYzcycWhWNGpVTjdaQkJ3eGVkLVNRb3dDbUJiOXNuYjFMV2JqZQ?oc=5"
-   },
    {
     "name": "Woodside Energy",
     "headline": "Woodside to sell Browse LNG stake to XRG",
