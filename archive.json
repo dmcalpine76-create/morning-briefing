@@ -1,6 +1,12 @@
 {
  "items": [
   {
+   "date": "2027-01-02",
+   "label": "Saturday 2 January 2027",
+   "file": "briefing_2027-01-02.html",
+   "read": "080c276e0325"
+  },
+  {
    "date": "2027-01-01",
    "label": "Friday 1 January 2027",
    "file": "briefing_2027-01-01.html",
@@ -86,14 +92,17 @@
   }
  ],
  "status": {
-  "generated": "2027-01-01T02:51:47+00:00",
+  "generated": "2027-01-01T19:38:00+00:00",
   "briefing": {
    "emailed": true
   },
   "signin": {
    "ok": true
   },
-  "planner": null,
+  "planner": {
+   "ok": true,
+   "at": "2026-12-27T14:10:03Z"
+  },
   "material": [
    {
     "name": "Woodside Energy",
