@@ -1,6 +1,12 @@
 {
  "items": [
   {
+   "date": "2027-01-03",
+   "label": "Sunday 3 January 2027",
+   "file": "briefing_2027-01-03.html",
+   "read": "4666898fef4f"
+  },
+  {
    "date": "2027-01-02",
    "label": "Saturday 2 January 2027",
    "file": "briefing_2027-01-02.html",
@@ -92,7 +98,7 @@
   }
  ],
  "status": {
-  "generated": "2027-01-01T19:38:00+00:00",
+  "generated": "2027-01-02T21:00:34+00:00",
   "briefing": {
    "emailed": true
   },
